@@ -1,0 +1,28 @@
+@using CofeeShop.Models
+
+@if (Tareas.Count == 0)
+{
+    <div class="alert alert-info">
+        Todavia no tienes tareas. Agrega la primera arriba.
+    </div>
+}
+else
+{
+    <p class="text-muted">
+        Pendientes: <strong>@Tareas.Count(t => !t.Completada)</strong> de @Tareas.Count
+    </p>
+    <ul class="list-group">
+        @foreach (var tarea in Tareas)
+        {
+            <TaskItem Tarea="tarea" OnDelete="OnEliminar" />
+        }
+    </ul>
+}
+
+@code {
+    [Parameter]
+    public List<TareaItem> Tareas { get; set; } = new();
+
+    [Parameter]
+    public EventCallback<int> OnEliminar { get; set; }
+}

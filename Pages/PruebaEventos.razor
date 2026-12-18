@@ -1,0 +1,18 @@
+﻿@page "/prueba-eventos"
+
+<h3>Prueba de envío de identificadores</h3>
+
+<TareaItemComponente IdTarea="2"
+                     Titulo="Comprender parámetros"
+                     AlEliminar="MostrarIdentificador" />
+
+<p>@mensaje</p>
+
+@code {
+    private string mensaje = "Selecciona Eliminar.";
+
+    private void MostrarIdentificador(int id)
+    {
+        mensaje = $"Se solicitó eliminar la tarea con identificador {id}.";
+    }
+}

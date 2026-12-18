@@ -1,0 +1,83 @@
+﻿@page "/tareas"
+@using CofeeShop.Models
+
+<PageTitle>Lista Rapida de Tareas</PageTitle>
+<h3>Lista rapida de tareas</h3>
+
+<TaskSummary TotalTasks="tareas.Count"
+             CompletedTasks="tareas.Count(t => t.Completada)"
+             PendingTasks="tareas.Count(t => !t.Completada)" />
+
+<div class="mb-3 mt-3">
+    <input class="form-control"
+           placeholder="Escribe una tarea ..."
+           @bind="nuevaTareaTitulo"
+           @bind:event="oninput" />
+
+    <button class="btn btn-primary mt-2"
+            @onclick="AgregarTarea"
+            disabled="@string.IsNullOrWhiteSpace(nuevaTareaTitulo)">
+        Agregar
+    </button>
+</div>
+
+@if (tareas.Count == 0)
+{
+    <div class="alert alert-info">
+        Todavia no tienes tareas. Agrega la primera arriba.
+    </div>
+}
+else
+{
+    <p class="text-muted">
+        Pendientes: <strong>@tareas.Count(t => !t.Completada)</strong> de @tareas.Count
+    </p>
+    <ul class="list-group">
+        @foreach (var tarea in tareas)
+        {
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <label class="mb-0"
+                       style="@(tarea.Completada ? "text-decoration: line-through; opacity: 0.6;" : "")">
+                    <input type="checkbox" class="form-check-input me-2" @bind="tarea.Completada" />
+                    @tarea.Titulo
+                </label>
+                <button class="btn btn-sm btn-outline-danger"
+                        @onclick="() => EliminarTarea(tarea.Id)">
+                    Eliminar
+                </button>
+            </li>
+        }
+    </ul>
+}
+
+<p class="mt-3"><strong>Vista Previa:</strong> @nuevaTareaTitulo</p>
+
+@code {
+    private string nuevaTareaTitulo = string.Empty;
+    private int siguienteId = 1;
+    private List<TareaItem> tareas = new();
+
+    private void AgregarTarea()
+    {
+        if (string.IsNullOrWhiteSpace(nuevaTareaTitulo))
+            return;
+
+        tareas.Add(new TareaItem
+        {
+            Id = siguienteId++,
+            Titulo = nuevaTareaTitulo.Trim(),
+            Completada = false
+        });
+
+        nuevaTareaTitulo = string.Empty;
+    }
+
+    private void EliminarTarea(int id)
+    {
+        var tarea = tareas.FirstOrDefault(t => t.Id == id);
+        if (tarea is not null)
+        {
+            tareas.Remove(tarea);
+        }
+    }
+}

@@ -1,0 +1,26 @@
+﻿@using CofeeShop.Models
+
+<li>
+    <input type="checkbox" @bind="Tarea.Completada" />
+
+    <span style="@(Tarea.Completada ? "text-decoration: line-through;" : "")">
+        @Tarea.Titulo
+    </span>
+
+    <button @onclick="Eliminar">
+        Eliminar
+    </button>
+</li>
+
+@code {
+    [Parameter]
+    public TareaItem Tarea { get; set; } = default!;
+
+    [Parameter]
+    public EventCallback<int> OnDelete { get; set; }
+
+    private async Task Eliminar()
+    {
+        await OnDelete.InvokeAsync(Tarea.Id);
+    }
+}

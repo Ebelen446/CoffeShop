@@ -1,0 +1,20 @@
+﻿<div>
+    <span>@Titulo</span>
+    <button @onclick="NotificarEliminacion">Eliminar</button>
+</div>
+
+@code {
+    [Parameter]
+    public int IdTarea { get; set; }
+
+    [Parameter]
+    public string Titulo { get; set; } = string.Empty;
+
+    [Parameter]
+    public EventCallback<int> AlEliminar { get; set; }
+
+    private async Task NotificarEliminacion()
+    {
+        await AlEliminar.InvokeAsync(IdTarea);
+    }
+}
