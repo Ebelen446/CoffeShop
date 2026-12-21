@@ -1,5 +1,16 @@
 ﻿@page "/mascota"
 <h3>Panel de la mascota</h3>
+
+<div class="input-group mb-3">
+    <input type="number"
+           min="1"
+           class="form-control"
+           @bind="cantidadAgregar" />
+    <button class="btn btn-success" @onclick="AgregarEnergia">
+        Agregar energía
+    </button>
+</div>
+
 <MascotaPanel Energia="@energia" AlJugar="RestarEnergia" />
 
 @if (energia == 0)
@@ -9,11 +20,20 @@
 
 @code {
     private int energia = 5;
+    private int cantidadAgregar = 1;
+
+    private void AgregarEnergia()
+    {
+        if (cantidadAgregar > 0)
+        {
+            energia += cantidadAgregar;
+        }
+    }
 
     private void RestarEnergia(int cantidad)
     {
         energia -= cantidad;
-        if (energia <0)
+        if (energia > 0)
         {
             energia = 0;
         }

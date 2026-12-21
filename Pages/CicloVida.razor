@@ -1,0 +1,44 @@
+@page "/ciclo-vida"
+
+<h3>Ciclo de vida del componente </h3>
+
+<p>Contador @contador</p>
+<p>Ultima actualizacion: @ultimaActualizacion</p>
+
+<button class="btn btn-primary" @onclick="Incrementar">
+    Incrementar
+</button>
+<button class="btn btn-secondary ms-2" @onclcik="Reiniciar">
+    Reiniciar contador
+</button>
+
+@code{
+    private int contador = 0;
+    private string ultimaActualizacion = "Sin actualizar";
+
+    protected override void OnInitialized()
+    {
+        Console.WriteLine("1. OnInitialized: componente inicializado");
+        ultimaActualizacion = "Componente inicializado";
+    }
+    
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if(firstRender) Console.WriteLine("3. OnAfterRender: primer renderizado");
+        else Console.WriteLine("4. OnAfterRender: renderizado posterior");
+    }
+
+    private void Incrementar()
+    {
+        contador++;
+        ultimaActualizacion = DateTime.Now.ToString("HH:mm:ss");
+        Console.WriteLine("Botón presionado");
+    }
+
+    private void Reiniciar()
+    {
+        contador = 0;
+        ultimaActualizacion = DateTime.Now.ToString("HH:mm:ss");
+        Console.WriteLine("Contador reiniciado");
+    }
+}
